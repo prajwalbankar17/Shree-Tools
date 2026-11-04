@@ -99,6 +99,7 @@
 	   (see style.css) — the old JS navbar-fixed-top toggle has been removed. */
 	$( document ).scroll(function()
 	{
+		$(".menu-block").toggleClass("is-scrolled", $(this).scrollTop() > 40);
 		if ($(this).scrollTop() >= 50)
 		{
 			/* If page is scrolled more than 50px */
@@ -659,7 +660,9 @@
 		});	
 		
 		/* -- Expanding Search */
-		new UISearch( document.getElementById( "sb-search" ) );
+		if ( $("#sb-search .sb-search-input").length ) {
+			new UISearch( document.getElementById( "sb-search" ) );
+		}
 		
 	});	/* -- Document Ready /- */
 	
