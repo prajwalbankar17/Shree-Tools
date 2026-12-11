@@ -1,0 +1,81 @@
+# ======================================================================
+#  Shree Tools - https://www.shreetools.co.in/
+#  Canonical host + HTTPS, legacy redirects, compression, caching.
+# ======================================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ------------------------------------------------------------------
+    # 1. Legacy URLs from earlier versions of the site.
+    #    These are still in Google's historic index and currently 404.
+    #    Must run BEFORE the canonical-host rule so they redirect once.
+    # ------------------------------------------------------------------
+    RewriteRule ^distributor-otto-bilz-aurangabad-india\.html$  https://www.shreetools.co.in/all-products.html  [R=301,L,NC]
+    RewriteRule ^services\.html$                                https://www.shreetools.co.in/all-products.html  [R=301,L,NC]
+    RewriteRule ^contact\.html$                                 https://www.shreetools.co.in/contactus-1.html   [R=301,L,NC]
+    RewriteRule ^enquiry\.html$                                 https://www.shreetools.co.in/contactus-1.html   [R=301,L,NC]
+    RewriteRule ^shree-tools-aurangabad\.html$                  https://www.shreetools.co.in/                   [R=301,L,NC]
+    RewriteRule ^blogpost-page\.html$                           https://www.shreetools.co.in/                   [R=301,L,NC]
+
+    # ------------------------------------------------------------------
+    # 2. Force https://www. in a SINGLE 301 hop.
+    #    Covers all four variants with no chain and no loop:
+    #      http://shreetools.co.in/x   -> https://www.shreetools.co.in/x
+    #      http://www.shreetools.co.in/x  -> https://www.shreetools.co.in/x
+    #      https://shreetools.co.in/x  -> https://www.shreetools.co.in/x
+    #      https://www.shreetools.co.in/x -> served directly, no redirect
+    #
+    #    NOTE: if this host is ever moved behind a TLS-terminating proxy,
+    #    add this guard line directly above the RewriteRule to avoid a
+    #    redirect loop:
+    #        RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    # ------------------------------------------------------------------
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} !^www\.shreetools\.co\.in$ [NC]
+    RewriteRule ^(.*)$ https://www.shreetools.co.in/$1 [R=301,L]
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 3. Custom error page.
+#    Replaces the host's default 404, which loads a third party's
+#    Google Analytics tags on our domain.
+# ----------------------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# ----------------------------------------------------------------------
+# 4. Compression
+# ----------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+    AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+    AddOutputFilterByType DEFLATE application/xml application/rss+xml
+    AddOutputFilterByType DEFLATE image/svg+xml application/json
+    AddOutputFilterByType DEFLATE font/woff font/woff2 application/font-woff
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 5. Browser caching. HTML stays short so content edits go live quickly.
+# ----------------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html                 "access plus 1 hour"
+    ExpiresByType text/css                  "access plus 1 month"
+    ExpiresByType application/javascript    "access plus 1 month"
+    ExpiresByType image/jpeg                "access plus 6 months"
+    ExpiresByType image/png                 "access plus 6 months"
+    ExpiresByType image/gif                 "access plus 6 months"
+    ExpiresByType image/webp                "access plus 6 months"
+    ExpiresByType image/svg+xml             "access plus 6 months"
+    ExpiresByType image/x-icon              "access plus 1 year"
+    ExpiresByType font/woff                 "access plus 1 year"
+    ExpiresByType font/woff2                "access plus 1 year"
+    ExpiresByType application/xml           "access plus 1 hour"
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 6. Make sure robots.txt and sitemap.xml are served as the right type.
+# ----------------------------------------------------------------------
+<Files "robots.txt">
+    ForceType text/plain
+</Files>

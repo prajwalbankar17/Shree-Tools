@@ -1,0 +1,8 @@
+# robots.txt for https://www.shreetools.co.in/
+User-agent: *
+Allow: /
+
+# Nothing on this site is private; all pages are intended for indexing.
+# If you are blocking crawlers, do it deliberately here - not at the WAF.
+
+Sitemap: https://www.shreetools.co.in/sitemap.xml
