@@ -1467,3 +1467,35 @@ a {
 		line-height: 30px;
 	}
 }
+
+/* ======================================================================
+   Homepage H1 band  (SEO: homepage previously had no H1 at all)
+   ====================================================================== */
+.home-h1-band {
+	background: #fff;
+	padding: 38px 0 6px;
+	text-align: center;
+}
+.home-h1-band .home-h1 {
+	color: #222;
+	font-size: 30px;
+	font-weight: 300;
+	line-height: 40px;
+	margin: 0 0 12px;
+}
+.home-h1-band .home-h1 b {
+	color: #ec0b12;
+	font-weight: 600;
+}
+.home-h1-band .home-h1-sub {
+	color: #777;
+	font-size: 15px;
+	line-height: 24px;
+	margin: 0 auto;
+	max-width: 860px;
+}
+@media (max-width: 767px) {
+	.home-h1-band { padding: 26px 0 4px; }
+	.home-h1-band .home-h1 { font-size: 22px; line-height: 30px; }
+	.home-h1-band .home-h1-sub { font-size: 14px; line-height: 22px; }
+}

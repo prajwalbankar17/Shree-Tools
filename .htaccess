@@ -12,6 +12,7 @@
     #    Must run BEFORE the canonical-host rule so they redirect once.
     # ------------------------------------------------------------------
     RewriteRule ^distributor-otto-bilz-aurangabad-india\.html$  https://www.shreetools.co.in/all-products.html  [R=301,L,NC]
+    RewriteRule ^distributor-prim-coat-india-aurangabad-india\.html$  https://www.shreetools.co.in/all-products.html  [R=301,L,NC]
     RewriteRule ^services\.html$                                https://www.shreetools.co.in/all-products.html  [R=301,L,NC]
     RewriteRule ^contact\.html$                                 https://www.shreetools.co.in/contactus-1.html   [R=301,L,NC]
     RewriteRule ^enquiry\.html$                                 https://www.shreetools.co.in/contactus-1.html   [R=301,L,NC]
