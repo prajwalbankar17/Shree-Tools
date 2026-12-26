@@ -5019,3 +5019,17 @@
 	.faq-item .faq-q { font-size: 15px; line-height: 23px; }
 	.faq-item .faq-a { font-size: 14px; line-height: 23px; }
 }
+
+/* ----------------------------------------------------------------------
+   Inline body links added for internal linking.
+   .intro-content a sets text-transform: capitalize, which turned
+   "cutting tools supplier in Chh. Sambhaji Nagar" into "... In Chh. ...".
+   Sentence links must keep the case they were written in.
+   ---------------------------------------------------------------------- */
+p.inline-links a,
+.intro-content p.inline-links a {
+	text-transform: none;
+	font-size: inherit;
+	font-weight: 600;
+	letter-spacing: normal;
+}
