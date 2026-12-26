@@ -160,8 +160,8 @@ a {
 /* ## Section Header */
 .section-header {
 	display: inline-block;
-}
-.section-header h3{
+}.section-header h3,
+.section-header h2 {
 	text-transform: capitalize;
 	color: #ec0b12;
 	background: linear-gradient(135deg, #ec0b12 0%, #ff6a00 55%, #f7c51d 100%);
@@ -177,8 +177,8 @@ a {
 	display: inline-block;
 	padding-bottom: 26px;
 	text-shadow: 0 2px 18px rgba(236,11,18,0.18);
-}
-.section-header h3::before{
+}.section-header h3::before,
+.section-header h2::before {
 	position: absolute;
 	content: "";
 	bottom: 0;
@@ -308,8 +308,8 @@ a {
 	border-right: 1px solid #efefef;
     display: inline-block;
     padding: 0 28px;
-}
-.header-info h3 {
+}.header-info h3,
+.header-info h2 {
 	color: #333;
     display: block;
     font-size: 15px;
@@ -560,8 +560,8 @@ a {
 .ftr-about-logo img {
 	max-width: 100%;
 	height: auto;
-}
-.ftr-about-card h3 {
+}.ftr-about-card h3,
+.ftr-about-card h2 {
 	color: #fff;
 	font-size: 16px;
 	font-weight: 700;
@@ -570,8 +570,8 @@ a {
 	margin: 0 0 14px;
 	padding-bottom: 9px;
 	position: relative;
-}
-.ftr-about-card h3::before {
+}.ftr-about-card h3::before,
+.ftr-about-card h2::before {
 	content: "";
 	width: 30px;
 	height: 2px;
@@ -613,8 +613,8 @@ a {
 }
 .footer-main .ftr-widget {
 	margin-bottom: 20px;
-}
-.footer-main .ftr-widget h3 {
+}.footer-main .ftr-widget h3,
+.footer-main .ftr-widget h2 {
 	color: #fff;   
     font-size: 15px;
 	font-weight: 600;
@@ -625,8 +625,8 @@ a {
     padding-bottom: 9px;
     position: relative;
     text-transform: uppercase;
-}
-.footer-main .ftr-widget h3::before {
+}.footer-main .ftr-widget h3::before,
+.footer-main .ftr-widget h2::before {
 	content: "";
 	width: 30px;
 	height: 2px;
@@ -670,11 +670,12 @@ a {
 }
 .footer-main .about-widget > a:hover {
 	margin-left: 5px;
-}
+}/* -- Link Widget */
 
+.link-widget.ftr-widget h3,
 /* -- Link Widget */
 
-.link-widget.ftr-widget h3{
+.link-widget.ftr-widget h2 {
 	margin-bottom: 20px;
 }
 .link-widget ul{
@@ -1008,8 +1009,8 @@ a {
 	}
 	.header-info ul li {
 		padding: 0 7px;
-	}
-	.header-info h3 {
+	}.header-info h3,
+.header-info h2 {
 		font-size: 14px;
 	}
 	.header-info a {
@@ -1078,10 +1079,10 @@ a {
 	}
 	.footer-bottom .container::before{
 		height: 15px;
-	}
-	
-	/* -- Section Header */
-	.section-header h3::before{
+	}/* -- Section Header */
+	.section-header h3::before,
+/* -- Section Header */
+	.section-header h2::before {
 		width: 85px;
 	}	
 }
@@ -1108,8 +1109,8 @@ a {
 		padding: 8px;
 		font-size: 11px;
 		margin-left: 2px;
-	}
-	.header-info h3 {
+	}.header-info h3,
+.header-info h2 {
 		font-size: 12px;
 	}
 	.header-info span{
@@ -1152,8 +1153,8 @@ a {
 	.header-info ul li{
 		padding: 0 18px;
 		margin-bottom: 10px;
-	}
-	.header-info h3{
+	}.header-info h3,
+.header-info h2 {
 		font-size: 14px;
 	}
 	.header-social{
