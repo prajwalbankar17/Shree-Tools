@@ -4985,3 +4985,37 @@
 	
 	
 }
+
+/* ======================================================================
+   FAQ block  (used on product-category pages)
+   ====================================================================== */
+.faq-list {
+	margin: 0 auto;
+	max-width: 900px;
+}
+.faq-item {
+	background: #fff;
+	border: 1px solid #ececec;
+	border-left: 3px solid #ec0b12;
+	border-radius: 4px;
+	margin-bottom: 14px;
+	padding: 20px 24px;
+}
+.faq-item .faq-q {
+	color: #222;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 26px;
+	margin: 0 0 8px;
+}
+.faq-item .faq-a {
+	color: #777;
+	font-size: 15px;
+	line-height: 25px;
+	margin: 0;
+}
+@media (max-width: 767px) {
+	.faq-item { padding: 16px 18px; }
+	.faq-item .faq-q { font-size: 15px; line-height: 23px; }
+	.faq-item .faq-a { font-size: 14px; line-height: 23px; }
+}
