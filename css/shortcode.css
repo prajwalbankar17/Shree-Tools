@@ -2191,7 +2191,12 @@
 .chip-category:last-child {
 	margin-bottom: 0;
 }
-.chip-category h4 {
+.chip-category h1,
+.chip-category h2,
+.chip-category h3,
+.chip-category h4,
+.chip-category h5,
+.chip-category h6 {
 	font-size: 18px;
 	font-weight: 600;
 	color: #222;
@@ -5033,3 +5038,21 @@ p.inline-links a,
 	font-weight: 600;
 	letter-spacing: normal;
 }
+
+/* ----------------------------------------------------------------------
+   Standalone body prose.
+   .intro-content only has layout rules inside .intro-split, so using it for
+   a plain block of text left the paragraphs unstyled. This is the class for
+   prose that is not part of a two-column split.
+   ---------------------------------------------------------------------- */
+.body-prose {
+	margin: 0;
+	max-width: 900px;
+}
+.body-prose p {
+	color: #777;
+	font-size: 15px;
+	line-height: 25px;
+	margin: 0 0 14px;
+}
+.body-prose p:last-child { margin-bottom: 0; }
