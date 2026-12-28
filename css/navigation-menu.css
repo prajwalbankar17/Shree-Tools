@@ -506,3 +506,12 @@
 		gap: 10px;
 	}
 } 
+/* -- Mega Menu: second pill band (Shop by Category) ------------------- */
+.ow-navigation .mega-menu-brands.mega-menu-categories {
+	border-top: 1px solid rgba(255,255,255,0.10);
+	padding-top: 18px;
+	box-shadow: none;
+}
+.ow-navigation .mega-menu-brands.mega-menu-categories h4 {
+	color: #fff;
+}
