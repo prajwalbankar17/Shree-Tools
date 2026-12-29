@@ -5059,7 +5059,7 @@ p.inline-links a,
 
 /* -- Footer product links: two columns, so the longer list stays compact -- */
 @media (min-width: 768px) {
-	.footer-main .link-widget ul {
+	.footer-main .link-widget ul:not(.ftr-articles-list) {
 		column-count: 2;
 		column-gap: 30px;
 	}
@@ -5068,3 +5068,119 @@ p.inline-links a,
 		break-inside: avoid;
 	}
 }
+
+/* ----------------------------------------------------------------------
+   Technical articles.
+   Long-form prose with sub-headings, lists and specification tables.
+   .body-prose only styles paragraphs; these pages also need h3, ul and
+   table rules, so they live in their own class rather than overriding it.
+   ---------------------------------------------------------------------- */
+.article-body {
+	margin: 0 auto;
+	max-width: 900px;
+}
+.article-body p {
+	color: #777;
+	font-size: 15px;
+	line-height: 25px;
+	margin: 0 0 16px;
+}
+.article-body p:last-child { margin-bottom: 0; }
+.article-body h3 {
+	color: #222;
+	font-size: 19px;
+	font-weight: 600;
+	line-height: 28px;
+	margin: 32px 0 12px;
+	padding-left: 14px;
+	position: relative;
+}
+.article-body h3:first-child { margin-top: 0; }
+.article-body h3::before {
+	background: #ec0b12;
+	bottom: 4px;
+	content: "";
+	left: 0;
+	position: absolute;
+	top: 4px;
+	width: 3px;
+}
+.article-body strong { color: #444; font-weight: 600; }
+.article-body em { font-style: italic; }
+.article-body a { color: #ec0b12; font-weight: 600; }
+.article-body a:hover { color: #c00910; }
+ul.article-list {
+	list-style: none;
+	margin: 0 0 16px;
+	padding-left: 0;
+}
+ul.article-list li {
+	color: #777;
+	font-size: 15px;
+	line-height: 25px;
+	margin-bottom: 10px;
+	padding-left: 22px;
+	position: relative;
+}
+ul.article-list li::before {
+	color: #ec0b12;
+	content: "\f105";
+	font-family: FontAwesome;
+	font-size: 16px;
+	left: 4px;
+	line-height: 25px;
+	position: absolute;
+	top: 0;
+}
+
+/* -- Specification tables inside articles -- */
+.spec-table-wrap {
+	margin: 0 0 22px;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+table.spec-table {
+	border-collapse: collapse;
+	min-width: 520px;
+	width: 100%;
+}
+table.spec-table caption {
+	caption-side: bottom;
+	color: #999;
+	font-size: 13px;
+	line-height: 20px;
+	padding-top: 10px;
+	text-align: left;
+}
+table.spec-table th,
+table.spec-table td {
+	border: 1px solid #e6e6e6;
+	color: #777;
+	font-size: 14px;
+	line-height: 23px;
+	padding: 11px 14px;
+	text-align: left;
+	vertical-align: top;
+}
+table.spec-table thead th {
+	background: #f5f5f5;
+	color: #222;
+	font-weight: 600;
+}
+table.spec-table tbody th {
+	background: #fafafa;
+	color: #444;
+	font-weight: 600;
+	white-space: nowrap;
+}
+table.spec-table tbody tr:hover td { background: #fcfcfc; }
+table.spec-table strong { color: #ec0b12; }
+
+/* -- Footer: second heading above the article links -- */
+.footer-main .ftr-widget h3.ftr-subhead {
+	margin-top: 28px;
+}
+
+/* -- Chip cards used as links (technical articles index) -- */
+a.chip-card { text-decoration: none; }
+a.chip-card:hover span { color: #fff; }
